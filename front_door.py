@@ -229,7 +229,17 @@ def published_assets() -> set[str]:
 
 def last_modified(relpath: str) -> str:
     """Commit date of the page's last change, as a sitemap lastmod date."""
-    out = git("log", "-1", "--format=%cI", "--", relpath).strip()
+    # Uses subprocess directly with a 10-second timeout so an iCloud-evicted
+    # loose git object can't hang this function indefinitely.  On timeout or
+    # any failure, "" falls through to today's date — the same value git
+    # returns for a path that has never been committed.
+    try:
+        out = subprocess.run(
+            ["git", "log", "-1", "--format=%cI", "--", relpath],
+            cwd=SITE, capture_output=True, text=True, check=False, timeout=10,
+        ).stdout.strip()
+    except subprocess.TimeoutExpired:
+        out = ""
     return out[:10] if out else dt.date.today().isoformat()
 
 
