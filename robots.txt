@@ -2,3 +2,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://ostanekresearch.com/sitemap.xml
+# Plain-text index of this site, for agents: https://ostanekresearch.com/llms.txt

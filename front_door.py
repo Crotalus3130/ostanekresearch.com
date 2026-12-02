@@ -21,7 +21,34 @@ WHAT IT DOES
   3. Writes robots.txt pointing at the sitemap.
   4. Writes feed.xml (RSS 2.0) from the field-notes index.
   5. Writes a "Read next" block into the body of every field note.
-  6. Reports what changed and what is still missing.
+  6. Writes llms.txt — the same page set as a plain-text map.
+  7. Reports what changed and what is still missing.
+
+LLMS.TXT, and why this site of all sites (added 2026-12-02)
+
+  sitemap.xml is a list of URLs with no titles and no summaries: it tells a
+  crawler where to go and nothing about what is there. feed.xml carries titles
+  and summaries but covers the field notes only — not Orrery, not the book,
+  not Watch. So an agent that fetches this domain to answer a question has to
+  pull 44 HTML pages to find out what the site holds.
+
+  llms.txt is the plain-text convention for exactly that gap: one file at the
+  root, every page with its own title and its own one-line summary, grouped
+  the way the site groups itself. It is cheap, it is inert, and for a practice
+  whose readers mostly arrive by asking an AI something, it is the index the
+  actual arrival path can read.
+
+  Scope, stated rather than implied: adoption of the convention by crawlers is
+  uneven, and this file is a *representation* improvement, not a discovery
+  mechanism. It does not get the site indexed. What it does is make the site
+  legible in one fetch to anything that looks.
+
+  It obeys the same two rules as everything else here. DERIVE, NEVER INVENT:
+  every title, summary and section heading is read off the site — a section's
+  heading and first line are that directory's own index page, and the field
+  notes reuse the hand-written cards feed.xml already republishes. And it
+  carries the same page set as the sitemap, so a page the site does not link
+  is not promoted into it either.
 
 THE READ-NEXT BLOCK, and why it exists (added 2026-10-24)
 
@@ -888,12 +915,127 @@ def build_sitemap(pages: dict[str, Page], listed: list[str]) -> str:
 
 
 def build_robots() -> str:
+    # The llms.txt line is a COMMENT, inert to every robots parser, and it is
+    # here because robots.txt is the one file on this domain that essentially
+    # everything fetches first. There is no standard directive for it; a
+    # comment is the honest shape — a pointer for anything that reads the file,
+    # and nothing at all for anything that only parses it.
     return (
         "# ostanekresearch.com\n"
         "User-agent: *\n"
         "Allow: /\n"
         f"Sitemap: {ORIGIN}/sitemap.xml\n"
+        f"# Plain-text index of this site, for agents: {ORIGIN}/llms.txt\n"
     )
+
+
+# ----------------------------------------------------------------- llms.txt
+
+# The one sentence in llms.txt this tool writes itself, and it is a provenance
+# disclosure rather than a description of the site: a reader (human or agent)
+# who finds a generated index needs to know it is generated and from what.
+# Everything else in the file is lifted from a page.
+LLMS_PROVENANCE = (
+    "Every entry below is a page of this site, with that page's own title and "
+    "summary. Generated from the site itself; no sentence here was written for "
+    "machines that the site does not also say to readers."
+)
+
+
+def llms_groups(
+    pages: dict[str, Page], listed: list[str], items: list[dict]
+) -> list[dict]:
+    """Group the sitemap's page set by directory, named by the site itself.
+
+    Returns one dict per group: {dir, heading, rels}. A group's heading is that
+    directory's own index page title — `field/index.html` says "Field notes",
+    so this file does too. A directory with no index page falls back to its own
+    name, which is the only place a path can reach the reader.
+
+    Order is read off index.html: groups appear in the order the front page
+    first links into them, which is nav order without this tool holding a copy
+    of the nav. Anything the front page never links comes after, alphabetically.
+    """
+    root = pages.get("index.html")
+    doc = root.clean if root else ""
+
+    groups: dict[str, list[str]] = collections.defaultdict(list)
+    for rel in listed:
+        groups[posixpath.dirname(rel)].append(rel)
+
+    # Field notes in the hand-written index-card order (newest first), the same
+    # order and the same source feed.xml uses. Pages in field/ with no card
+    # (field/index.html itself) keep their alphabetical place at the front.
+    card_order = {it["rel"]: n for n, it in enumerate(items)}
+
+    def entry_key(rel: str) -> tuple:
+        # The directory's own index page leads its section — it is the page
+        # whose title became the heading, so it has to be the first line under
+        # it. Without this `orrery/download.html` sorts above `orrery/` and the
+        # docstring above says something the file does not do.
+        if posixpath.basename(rel) == "index.html":
+            return (-1, 0, rel)
+        if rel in card_order:
+            return (1, card_order[rel], rel)
+        return (0, 0, rel)
+
+    def group_key(d: str) -> tuple:
+        # Where index.html first mentions this directory. -1 for the root group
+        # so the front page itself leads the file.
+        if d == "":
+            return (-1, "")
+        at = doc.find(f'href="{d}/') if doc else -1
+        return (at if at >= 0 else len(doc) + 1, d)
+
+    out = []
+    for d in sorted(groups, key=group_key):
+        idx = posixpath.join(d, "index.html") if d else "index.html"
+        page = pages.get(idx)
+        heading = page.short_title() if page and page.short_title() else (d or "Site")
+        out.append(
+            {
+                "dir": d,
+                "heading": heading,
+                "rels": sorted(groups[d], key=entry_key),
+            }
+        )
+    return out
+
+
+def build_llms_txt(
+    pages: dict[str, Page], listed: list[str], items: list[dict]
+) -> str:
+    root = pages.get("index.html")
+    site_name = root.short_title() if root else "Ostanek Research"
+    blurb = root.description if root else ""
+    summaries = {it["rel"]: it["summary"] for it in items}
+    titles = {it["rel"]: it["title"] for it in items}
+
+    out = [f"# {site_name}", ""]
+    if blurb:
+        out += [f"> {blurb}", ""]
+    out += [LLMS_PROVENANCE, ""]
+
+    for g in llms_groups(pages, listed, items):
+        out += [f"## {g['heading']}", ""]
+        for rel in g["rels"]:
+            p = pages[rel]
+            # The index card's hand-written title and summary win where one
+            # exists — it is the same text on the page a reader lands on — and
+            # the page's own <title>/<meta description> carry the rest.
+            name = titles.get(rel) or p.short_title() or rel
+            gloss = summaries.get(rel) or p.description
+            # The front page's description is already the blockquote at the
+            # top. Printing it again as its own entry's gloss says the same
+            # sentence three times in the first twelve lines.
+            if gloss and gloss == blurb:
+                gloss = ""
+            line = f"- [{name}]({url_for(rel)})"
+            if gloss:
+                line += f": {gloss}"
+            out.append(line)
+        out.append("")
+    return "\n".join(out)
 
 
 # ---------------------------------------------------------------------- main
@@ -943,6 +1085,7 @@ def main() -> int:
         "sitemap.xml": build_sitemap(pages, listed),
         "robots.txt": build_robots(),
         "feed.xml": build_feed(feed_items(pages)),
+        "llms.txt": build_llms_txt(pages, listed, items),
     }
     artefact_changes = [
         name
@@ -978,6 +1121,17 @@ def main() -> int:
     print()
     print(f"sitemap:  {len(listed)} urls")
     print(f"feed:     {len(items)} items")
+    llms_g = llms_groups(pages, listed, items)
+    llms_missing = [r for r in listed
+                    if not (pages[r].description
+                            or any(it["rel"] == r for it in items))]
+    print(f"llms.txt: {len(listed)} entries in {len(llms_g)} groups — "
+          + ", ".join(g["heading"] for g in llms_g))
+    if llms_missing:
+        print(f"  NO SUMMARY TO LIST ({len(llms_missing)}) — the entry is a bare "
+              "link, because nothing on the page says what it is:")
+        for r in llms_missing:
+            print(f"    · {r}")
     print(f"read next: {len(plan)} notes × {READ_NEXT_COUNT} cards — "
           f"{len(pointed_at)}/{len(plan)} notes are linked from another note")
     if unpointed:
