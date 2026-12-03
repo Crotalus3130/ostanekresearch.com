@@ -60,5 +60,6 @@ Every entry below is a page of this site, with that page's own title and summary
 - [License](https://ostanekresearch.com/orrery/license.html): Orrery's license, in plain language.
 - [Privacy](https://ostanekresearch.com/orrery/privacy.html): What Orrery collects: nothing.
 - [The .psi format](https://ostanekresearch.com/orrery/psi-format.html): The .psi portable identity container, version 1. A published, plain-text format for a synthetic mind's continuity — readable by any program, owned by no application.
+- [.soul vs .psi](https://ostanekresearch.com/orrery/psi-vs-soul.html): A factual comparison of soul-protocol's .soul format and Orrery's .psi format — container shape, privacy, governance, and what's verified versus self-reported.
 - [Refunds](https://ostanekresearch.com/orrery/refunds.html): How refunds work for Orrery: a stated floor, and past that, one person reading the mail.
 - [Soul Return](https://ostanekresearch.com/orrery/soul-return.html): Ask your AI to write one block before the session ends. Paste it here and keep it as a file. Works on ChatGPT, Grok, Gemini, Claude — any site that can display text. Nothing is uploaded.

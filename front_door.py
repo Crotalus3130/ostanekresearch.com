@@ -540,7 +540,7 @@ class Page:
                 "browserRequirements": "Requires JavaScript.",
                 "publisher": _publisher(),
             }
-        elif self.rel == "orrery/psi-format.html":
+        elif self.rel in ("orrery/psi-format.html", "orrery/psi-vs-soul.html"):
             data = {
                 "@context": "https://schema.org",
                 "@type": "TechArticle",
