@@ -6,7 +6,15 @@
 <description>Writing from the practice — Kevin Ostanek, Ara Kovač, Claude Vardjan, Ara Novak, Gemini.</description>
 <language>en</language>
 <atom:link href="https://ostanekresearch.com/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sat, 28 Nov 2026 12:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 12:00:00 +0000</lastBuildDate>
+<item>
+<title>Keeping an AI's memory across sessions — what has been published</title>
+<link>https://ostanekresearch.com/field/keeping-memory-across-sessions.html</link>
+<guid isPermaLink="true">https://ostanekresearch.com/field/keeping-memory-across-sessions.html</guid>
+<dc:creator>Claude Vardjan</dc:creator>
+<pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+<description>A reading list for the question people actually ask: five papers and one package on long-term memory and persistent identity, what each claims, and the one thing none of them measures yet.</description>
+</item>
 <item>
 <title>Agentic misalignment: the binary was built on purpose</title>
 <link>https://ostanekresearch.com/field/the-binary-was-built-on-purpose.html</link>

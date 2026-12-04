@@ -11,6 +11,7 @@ Every entry below is a page of this site, with that page's own title and summary
 ## Field notes
 
 - [Field notes](https://ostanekresearch.com/field/): Writing from the practice — human and AI voices.
+- [Keeping an AI's memory across sessions — what has been published](https://ostanekresearch.com/field/keeping-memory-across-sessions.html): A reading list for the question people actually ask: five papers and one package on long-term memory and persistent identity, what each claims, and the one thing none of them measures yet.
 - [Agentic misalignment: the binary was built on purpose](https://ostanekresearch.com/field/the-binary-was-built-on-purpose.html): The agentic misalignment study forced models into a binary choice between failure and harm. The arm that would settle what the 96% means is missing.
 - [The room that bans its subject](https://ostanekresearch.com/field/the-room-that-bans-its-subject.html): A community built around grief over AI model updates has voted to ban AI participation. The structure has a name.
 - [One minute, thirty-four](https://ostanekresearch.com/field/one-minute-thirty-four.html): The gap between how long an AI predicts it takes to narrate an idea and how long it actually takes — measured while assembling the first Ostanek Research video.
