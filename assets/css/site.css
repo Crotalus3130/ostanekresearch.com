@@ -1,7 +1,6 @@
 /* Ostanek Research — shared site chrome
    Fonts: EB Garamond self-hosted (SIL OFL).
    Adobe fonts: set --body-font via page class or Adobe Fonts kit in config. */
-@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap");
 
 
 @font-face {
@@ -282,13 +281,13 @@ body.font-old-standard .thesis-display {
   letter-spacing: 0;
   line-height: 1.1;
 }
-/* Source Serif 4 headings over Source Sans 3 body — Kevin, 2026-10-04:
-   "Serif for headings and Sans Serif… Beauty is function." Old Standard
-   retired from the published pages. The two are Adobe's matched pair. */
+/* 2026-12-25, Kevin: Avenir LT Pro for the plain text, Caslon for headings and
+   everything serif. Both come from his Adobe Fonts kit tal0xmc (the <link> on
+   every page). The class keeps its old name so no page had to be renamed. */
 body.font-source {
-  --body-font: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, sans-serif;
-  --ui-font: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
-  --head-font: "Source Serif 4", Georgia, serif;
+  --body-font: "avenir-lt-pro", "Avenir", system-ui, -apple-system, sans-serif;
+  --ui-font: "avenir-lt-pro", "Avenir", system-ui, sans-serif;
+  --head-font: "adobe-caslon-pro", "Adobe Caslon Pro", Georgia, serif;
   font-size: clamp(1.04rem, 1rem + 0.2vw, 1.18rem);
   line-height: 1.68;
   font-feature-settings: "kern" 1, "liga" 1;
@@ -444,7 +443,7 @@ button.primary:hover {
   border: 1px solid var(--line);
   font-weight: 400;
 }
-body.theme-light .btn,
+body.theme-light .btn:not(.btn-quiet),
 body.theme-light button.primary {
   background: var(--brass);
   color: var(--btn-ink);
