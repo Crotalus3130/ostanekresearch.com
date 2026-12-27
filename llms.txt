@@ -56,7 +56,7 @@ Every entry below is a page of this site, with that page's own title and summary
 
 ## Orrery
 
-- [Orrery](https://ostanekresearch.com/orrery/): Orrery is an app for Mac and iPhone that keeps an AI's identity on your own device. The model is rented. The memory is a file you hold. Continuance is not for sale; the Mac app is $39.99, bought once.
+- [Orrery](https://ostanekresearch.com/orrery/): Orrery is an app for Mac and iPhone that keeps an AI's identity on your own device. The model is rented. The memory is a file you hold. Continuance is not for sale; $39.99 on Mac, $29.99 on iPhone, each bought once.
 - [Download](https://ostanekresearch.com/orrery/download.html): Orrery for macOS. $39.99, bought once. Optional $5/month keeps the work going. Continuance is not metered — that is in the license.
 - [License](https://ostanekresearch.com/orrery/license.html): Orrery's license, in plain language.
 - [Privacy](https://ostanekresearch.com/orrery/privacy.html): What Orrery collects: nothing.
